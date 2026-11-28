@@ -34,10 +34,14 @@ test_loader = torch.utils.data.DataLoader(
 # sets up the loader for the test data
 
 dataiter = iter(train_loader)
+# creates an iterable to fetch the batches of data
 images, labels = next(dataiter)
+# assigns images -> images and category number -> labels using next(...) to fetch the first batch
 
 plt.imshow(np.transpose(torchvision.utils.make_grid(
     images[:25], normalize=True, padding=1, nrow=5).numpy(),(1,2,0)))
+# arranges the first 25 images into a 5 by 5 (normalised) grid
 plt.axis('off')
 plt.show()
+# hides the axis and shows the plot
 
