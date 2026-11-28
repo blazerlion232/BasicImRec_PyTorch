@@ -17,6 +17,6 @@ normalize_transform = torchvision.transforms.Compose([
 train_dataset = torchvision.datasets.CIFAR10(
     root="./CIFAR10/train", train=True, transform = normalize_transform, download=True)
 test_dataset = torchvision.datasets.CIFAR10(
-    root="./CIFAR10/train", train=False, transform = normalize_transform, download=True)
+    root="./CIFAR10/test", train=False, transform = normalize_transform, download=True)
 
 
