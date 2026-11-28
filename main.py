@@ -13,10 +13,24 @@ normalize_transform = torchvision.transforms.Compose([
     torchvision.transforms.ToTensor(),
     torchvision.transforms.Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))
 ])
+# sets up for normlisation of data 
 
 train_dataset = torchvision.datasets.CIFAR10(
     root="./CIFAR10/train", train=True, transform = normalize_transform, download=True)
+# loads and downloads the training data from CIFAR10
 test_dataset = torchvision.datasets.CIFAR10(
     root="./CIFAR10/test", train=False, transform = normalize_transform, download=True)
+# loads and downloads the test data from CIFAR10
+
+batch_size = 128
+# sets number of images to be trained on at a time
+train_loader = torch.utils.data.DataLoader(
+    train_dataset, batch_size = batch_size
+    )
+# sets up the loader for the training data
+test_loader = torch.utils.data.DataLoader(
+    test_dataset, batch_size = batch_size
+    )
+# sets up the loader for the test data
 
 
