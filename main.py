@@ -33,4 +33,11 @@ test_loader = torch.utils.data.DataLoader(
     )
 # sets up the loader for the test data
 
+dataiter = iter(train_loader)
+images, labels = next(dataiter)
+
+plt.imshow(np.transpose(torchvision.utils.make_grid(
+    images[:25], normalize=True, padding=1, nrow=5).numpy(),(1,2,0)))
+plt.axis('off')
+plt.show()
 
