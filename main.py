@@ -65,3 +65,56 @@ plt.xlabel("Target classes")
 plt.ylabel("Number of training instances")
 # labels the axis
 plt.show()
+
+class CNN(torch.nn.Module):
+    # creates class called CNN that inherits from torch.nn.Module
+    def __init__(self):
+        super().__init__()
+        # this sets up the models layers and the second line initialises the PyTorch base
+        # class so it can manage those layers
+        self.model = torch.nn.Sequential(
+            # Sequential connects the layers so that one feeds into the next 
+            torch.nn.Conv2d(in_channels=3,
+                            out_channels=32,
+                            kernel_size=3,
+                            padding=1),
+            # this, the first convolution, looks for patterns in images such as edges
+            # or simple shapes, in_channels=3 refers to the 3 colour channels RGB and
+            # out_channels=32 means it produces 32 learned feature maps, kernel_size=3
+            # defines a small 3x3 window, the pixel values in this window are added up
+            # these values are combined with learned values called weights, the result
+            # indicates how strongly the results match a category, it will give one
+            # score per category, the highest value means closest match
+            # padding keeps heights and widths the same throughout the layer
+            torch.nn.ReLU(),
+            torch.nn.MaxPool2d(kernel_size=2),
+            torch.nn.Conv2d(
+                in_channels=32,
+                out_channels=64,
+                kernel_size=3,
+                padding=1),
+            torch.nn.ReLU(),
+            # ReLU adds a non linear step to the process (otherwise the different layers
+            # would make no difference and essentially be one long bit of maths rendering
+            # it inaccurate) it takes any negative match values and sets it to 0 and keeps
+            # any positive ones this helps improve the overall accuracy
+            torch.nn.MaxPool2d(kernel_size=2),
+            torch.nn.Conv2d(
+                in_channels=64,
+                out_channels= 64,
+                kernel_size=3,
+                padding=1),
+            torch.nn.ReLU(),
+            torch.nn.MaxPool2d(kernel_size=2),
+            torch.nn.Flatten(),
+            # flatten takes all the values produced from the feature map and turns it
+            # into one long list to be processed.
+            torch.nn.Linear(64 * 4 * 4, 512),
+            # the first linear layer combines the image features into 512 values, the 
+            # final layer produces 10 scores, one for each category (raw scoress)
+            torch.nn.ReLU(),
+            torch.nn.Linear(512, 10)
+        )
+
+        def forward(self, x):
+            return self.model(x)
