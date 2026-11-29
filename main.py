@@ -118,3 +118,17 @@ class CNN(torch.nn.Module):
 
         def forward(self, x):
             return self.model(x)
+
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+# this checks to see if an NVIDIA graphics card is availble that is compatible with CUDA
+# if not it just uses the CPU
+model = CNN().to(device)
+# this instantiates the model and passes it to the selected device
+num_epochs= 50
+# an epoch a complete pass through all the training images more=more time to learn, but 
+# can lead to overfitting onto the training images
+learning_rate= 0.0001
+weight_decay= 0.01
+# the learning rate controls how big of a change is made by the optimiser to the models
+# learnable weights each time it learns from a batch, whereas weight_decay discourages
+# the models learning weights from growing to large and overfitting to the training images 
