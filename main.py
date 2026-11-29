@@ -45,3 +45,23 @@ plt.axis('off')
 plt.show()
 # hides the axis and shows the plot
 
+classes = []
+# creates array (list) called classes
+
+for batch_idx, data in enumerate(train_loader):
+    x, y = data
+    classes.extend(y.tolist())
+# takes the batch index and the data from each batch (images and labels) 
+# x takes the images, y takes the labels then they are added to the array classes
+
+unique, counts = np.unique(classes, return_counts=True)
+# this finds the number of distinct (np.unique) categories and counts
+# how many times it appears
+names = list(test_dataset.class_to_idx.keys())
+# this extracts the category names in the same order as the label numbers
+plt.bar(names, counts)
+# creates a bar graph of names vs number of appearances
+plt.xlabel("Target classes")
+plt.ylabel("Number of training instances")
+# labels the axis
+plt.show()
