@@ -132,3 +132,40 @@ weight_decay= 0.01
 # the learning rate controls how big of a change is made by the optimiser to the models
 # learnable weights each time it learns from a batch, whereas weight_decay discourages
 # the models learning weights from growing to large and overfitting to the training images 
+criterion = torch.nn.CrossEntropyLoss()
+# this is the function that compares the models 10 values to the actual category label
+# and produces a number measuring how wrong the prediction was, this can be used to
+# guide future training weights
+optimizer= torch.optim.Adam(
+    model.parameters(), lr=learning_rate, weight_decay=weight_decay)
+# this creates the adam optimiser which applies the models learnable weights to reduce
+# the loss. model.paramters() gives it the weights to adjust
+
+train_loss_list = []
+# creates a list called train_loss_list
+for epoch in range(num_epochs): # loops for the number of epochs
+    print(f"Epoch {epoch + 1} / {num_epochs}:", end=' ')
+    train_loss = 0
+    model.train()
+    # puts the model into training mode which changes how some of the layers work
+    for images, labels in train_loader: # iterates as many times as there are images/labels passed to the train_loader
+        images = images.to(device)
+        labels = labels.to(device)
+        # sends the images and labels to the CPU/GPU to be processed by the model
+        outputs = model(images)
+        # runs the images through the CNN outputs, ouput will contain 10 scores one for each CIFAR10 category
+        loss = criterion(outputs,labels)
+        # compares the scores with the correct labels, with criterion being the cross entropy function
+        optimizer.zero_grad()
+        # resets the gradient (measures how changing the weights would change the score and uses this to adjust weights) so its
+        # fresh for the next batch
+        loss.backward()
+        # this works out how learnable weight contributed to the loss & figures out which direction to adjust in
+        optimizer.step()
+        # tells the optimiser to adjust the weight
+        train_loss += loss.item()
+        # this adds the batch's loss to the current running total with .item() turning the single loss value into a regular python number
+    train_loss_list.append(train_loss/len(train_loader))
+    # after all training batches have processed it calculates the average batch loss and saves it to train_loss_list
+    print(f"Training loss = {train_loss_list[-1]}")
+    # this prints the most recently saved average loss ([-1] means the end of list) 
