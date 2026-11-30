@@ -175,3 +175,21 @@ plt.xlabel("Number of epochs")
 plt.ylabel("Training Loss")
 plt.show()
 
+test_acc = 0
+model.eval()
+# this sets the model to evaluation mode, some of the layers will behave differently to during testing
+with torch.no_grad():
+    # this stops PyTorch from calculating a gradient as this runs as the weights will not be adjusted during testing
+    images = images.to(device)
+    y_true = labels.to(device)
+    outputs = model(images)
+    # the model will return 10 scores per image one for each category, score> means more likely to be that category
+    _, y_pred = torch.max(outputs.data, 1)
+    # this stores the models highest score (prediciton) in y_pred
+    test_acc += (y_pred == y_true).sum().item()
+    # this compares the predicted value to the actual category of image
+print(f"Test set accuracy = {100 * test_acc/len(test_dataset)} %")
+# prints the accuracy of the test in %
+
+
+
