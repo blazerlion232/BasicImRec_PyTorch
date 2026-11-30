@@ -191,5 +191,19 @@ with torch.no_grad():
 print(f"Test set accuracy = {100 * test_acc/len(test_dataset)} %")
 # prints the accuracy of the test in %
 
+num_images = 5
+y_true_name = [names[y_true[idx]] for idx in range(num_images)]
+# gets the names of the first 5 categories
+y_pred_name = [names[y_pred[idx]] for idx in range(num_images)]
+# this does the same with the predicted names
+title = f"Actual labels: {y_true_name}, Predicted labels: {y_pred_name}"
+# sets up for the title
+plt.imshow(np.transpose(torchvision.utils.make_grid(images[:num_images].cpu(), nomarlize=True, padding = 1).numpy(), (1, 2, 0)))
+# Plots the first 5 images sends them to the CPU as numpy requires CPU operations (1, 2, 0) being matplotlibs expected format
+# of height, width, colour channels
+plt.title(title)
+plt.axis('Off')
+plt.show()
+
 
 
