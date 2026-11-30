@@ -116,8 +116,8 @@ class CNN(torch.nn.Module):
             torch.nn.Linear(512, 10)
         )
 
-        def forward(self, x):
-            return self.model(x)
+    def forward(self, x):
+        return self.model(x)
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 # this checks to see if an NVIDIA graphics card is availble that is compatible with CUDA
