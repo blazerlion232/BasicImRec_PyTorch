@@ -169,8 +169,9 @@ for epoch in range(num_epochs): # loops for the number of epochs
     # after all training batches have processed it calculates the average batch loss and saves it to train_loss_list
     print(f"Training loss = {train_loss_list[-1]}")
     # this prints the most recently saved average loss ([-1] means the end of list)
-    plt.plot(range(num_epochs), train_loss_list)
-    # plots a graph of number of epochs vs training loss
-    plt.xlabel("Number of epochs")
-    plt.ylabel("Training Loss")
-    plt.show()
+plt.plot(range(num_epochs), train_loss_list)
+# plots a graph of number of epochs vs training loss
+plt.xlabel("Number of epochs")
+plt.ylabel("Training Loss")
+plt.show()
+
